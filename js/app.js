@@ -7,6 +7,7 @@ import { mount } from './now-playing.js';
 import { h, icon, mark, go, closeTopSheet, toast } from './ui.js';
 
 const { lib } = library;
+try { document.documentElement.dataset.motion = localStorage.getItem('offline.motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on'); } catch {}
 const $ = (id) => document.getElementById(id);
 
 const routes = {
@@ -32,6 +33,7 @@ function buildNav() {
     h('nav', {}, MAIN.filter(([n]) => n !== 'library').map(navLink)),
     h('h3', {}, 'Library'),
     h('nav', {}, views.LIBRARY.map(navLink)),
+    h('a', { href: 'update.html', class: 'sidebar-version' }, 'Aero V5 · Check for updates'),
     h('p', { class: 'net' }, icon('wifi-off'), h('span', {}, 'You’re offline. Your music still plays.')));
   $('tabs').append(...MAIN.map(navLink));
 }
@@ -110,10 +112,19 @@ async function start() {
 
   if ('serviceWorker' in navigator) {
     const updating = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Offline setup failed', err));
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (updating) toast('OFFLINE was updated', { action: 'Reload', onAction: () => location.reload() });
+      if (!updating || document.getElementById('aero-refresh')) return;
+      const notice = h('div', { id: 'aero-refresh', role: 'status' },
+        h('span', {}, 'An app update is ready.'),
+        h('button', { type: 'button', class: 'btn primary', onclick: () => location.reload() }, 'Reload'));
+      document.body.append(notice);
     });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      const check = () => { if (navigator.onLine) reg.update().catch(() => {}); };
+      check();
+      addEventListener('online', check);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+    }).catch((err) => console.warn('Offline setup failed', err));
   }
 }
 

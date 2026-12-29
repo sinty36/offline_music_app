@@ -46,3 +46,21 @@ Email sign-in and syncing playlists and song info between devices.
 ## Credits
 
 lamejs (LGPL-3.0), Lucide icons (ISC), Inter font (OFL). Licences are in `vendor/`.
+
+
+## Aero V5 update
+
+This archive contains the entire ready-to-host app. Copy its **contents** into
+the existing Git repository (preserve .git), commit, and push. Do not delete
+the installed PWA or clear site data. Imported songs are kept in IndexedDB.
+
+Visit the Home screen and look for OFFLINE · Aero V5. If the old app still
+appears, open update.html in the same browser/origin while online and choose
+Check and install update. On the installed iPhone app, close and reopen
+while online to trigger the update. Once V5 is installed, the Home
+screen has a Check for updates link.
+
+The Home motion switch defaults to the OS reduced-motion preference.
+The animated logo floats by default and pulses while playback is active;
+this is a playback-state effect, not audio beat detection. Real album art
+is preserved. All interface graphics and animation are available offline.

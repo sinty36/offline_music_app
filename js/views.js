@@ -105,31 +105,44 @@ function installHint() {
   return box;
 }
 
+function homeHero(all) {
+  return h('section', { class: 'aero-hero' },
+    h('div', { class: 'hero-copy' },
+      h('h1', {}, 'Your music'),
+      h('p', {}, all.length ? plural(all.length, 'song') + ' in your library, ready to listen.' : 'Import your music once. Listen anywhere, even offline.'),
+      importButton()),
+    mark());
+}
+function appTools() {
+  const motion = h('button', { class: 'btn aero-motion-toggle', type: 'button' });
+  const sync = () => {
+    const off = document.documentElement.dataset.motion === 'off';
+    motion.textContent = off ? 'Enable logo motion' : 'Pause logo motion';
+    motion.setAttribute('aria-pressed', String(!off));
+  };
+  motion.addEventListener('click', () => {
+    const next = document.documentElement.dataset.motion === 'off' ? 'on' : 'off';
+    document.documentElement.dataset.motion = next;
+    try { localStorage.setItem('offline.motion', next); } catch {}
+    sync();
+  });
+  sync();
+  return h('div', { class: 'aero-tools' }, h('span', {}, 'OFFLINE · Aero V5'), motion,
+    h('a', { href: 'update.html', class: 'aero-update-link' }, 'Check for updates'));
+}
 export function home() {
   const all = lib.list();
-  if (!all.length) {
-    return h('div', {},
-      pageHead('Home'),
-      installHint(),
-      h('div', { class: 'welcome' },
-        mark(),
-        h('h2', {}, 'Your music, with or without internet'),
-        h('p', {}, 'Add MP3, WAV or FLAC files from this device. They’re saved here and play offline.'),
-        importButton()));
-  }
   const recent = lib.recentlyPlayed().slice(0, 12);
   const picks = lib.recommended(12);
   const favorites = lib.favorites().slice(0, 5);
-  return h('div', {},
-    h('header', { class: 'page-head aero-home-head' },
-      h('div', { class: 'aero-home-title' }, mark(), h('h1', {}, 'Home')),
-      h('div', { class: 'head-actions' }, importButton())),
-    installHint(),
-    recent.length > 0 && section('Recently played', songShelf(recent)),
-    section('Recently imported', songShelf(all.slice(0, 12)), 'songs'),
-    picks.length > 0 && section('Picked from your library', songShelf(picks)),
-    favorites.length > 0 && section('Favorites', trackList(favorites), 'favorites'),
-    section('Playlists', h('div', { class: 'shelf' }, playlistTiles()), 'playlists'));
+  return h('div', { class: 'aero-home' },
+    installHint(), homeHero(all),
+    all.length > 0 && recent.length > 0 && section('Recently played', songShelf(recent)),
+    all.length > 0 && section('Recently imported', songShelf(all.slice(0, 12)), 'songs'),
+    all.length > 0 && picks.length > 0 && section('Picked from your library', songShelf(picks)),
+    all.length > 0 && favorites.length > 0 && section('Favorites', trackList(favorites), 'favorites'),
+    section('Playlists', h('div', { class: 'shelf' }, playlistTiles()), 'playlists'),
+    appTools());
 }
 
 let query = '';
