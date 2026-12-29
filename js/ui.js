@@ -29,11 +29,13 @@ export function iconButton(label, name, props = {}) {
   return h('button', { type: 'button', class: `icon-btn ${cls}`.trim(), 'aria-label': label, title: label, ...rest }, icon(name));
 }
 
-// The OFFLINE mark: a ring left open at the top, with three level bars inside.
+// Animated decorative OFFLINE mark; all assets are cached locally.
 export function mark() {
-  const span = h('span', { class: 'mark', 'aria-hidden': 'true' });
-  span.innerHTML = '<svg viewBox="0 0 48 48"><defs><linearGradient id="mark-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a259ff"/><stop offset="1" stop-color="#2e7dff"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#mark-fill)"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M30.5 11.700A14 14 0 1 1 17.500 11.700"/><path d="M18 22v6M24 17.500v15M30 21v8"/></g></svg>';
-  return span;
+  return h('span', { class: 'mark aero-mark', 'aria-hidden': 'true' },
+    h('span', { class: 'aero-orb' },
+      h('img', { src: 'icons/icon-512.png', alt: '', draggable: 'false' }),
+      h('span', { class: 'aero-shine' })),
+    ...Array.from({ length: 3 }, (_, i) => h('i', { class: `aero-bubble bubble-${i + 1}` })));
 }
 
 export const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

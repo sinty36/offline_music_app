@@ -2,7 +2,7 @@
 import { lib, artURL } from './library.js';
 import * as player from './player.js';
 import { trackMenu, markPlaying } from './tracks.js';
-import { h, icon, iconButton, cover, sortable, formatTime, toast } from './ui.js';
+import { h, icon, iconButton, cover, mark, sortable, formatTime, toast } from './ui.js';
 
 const setIcon = (button, name, label) => {
   if (button.dataset.icon === name) return;
@@ -162,7 +162,9 @@ export function mount(bar, screen) {
       shownTrack = stamp;
       const full = artURL(t, 'full');
       art.replaceChildren(cover(t));
-      bigArt.replaceChildren(cover({ title: t.title, album: t.album, thumb: full }));
+      bigArt.replaceChildren(full
+        ? cover({ title: t.title, album: t.album, thumb: full })
+        : h('span', { class: 'cover aero-player-cover' }, mark()));
       backdrop.style.backgroundImage = full ? `url("${full}")` : '';
     }
     document.title = `${t.title} · OFFLINE`;

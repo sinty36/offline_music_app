@@ -1,13 +1,13 @@
 // Keeps the app itself available without internet. Songs are in IndexedDB.
 // Change VERSION whenever any file changes, so devices pick up the update.
-const VERSION = 'offline-v2';
+const VERSION = 'offline-v4';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/convert.js', 'js/db.js', 'js/icons.js', 'js/import-page.js', 'js/importer.js',
   'js/library.js', 'js/mp3-worker.js', 'js/now-playing.js', 'js/player.js', 'js/tags.js',
   'js/tracks.js', 'js/ui.js', 'js/views.js',
   'vendor/lame.js', 'vendor/inter-latin.woff2', 'vendor/inter-latin-ext.woff2',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/maskable-512.png',
 ];
 
 self.addEventListener('install', (e) => {

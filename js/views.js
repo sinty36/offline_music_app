@@ -121,7 +121,9 @@ export function home() {
   const picks = lib.recommended(12);
   const favorites = lib.favorites().slice(0, 5);
   return h('div', {},
-    pageHead('Home', importButton()),
+    h('header', { class: 'page-head aero-home-head' },
+      h('div', { class: 'aero-home-title' }, mark(), h('h1', {}, 'Home')),
+      h('div', { class: 'head-actions' }, importButton())),
     installHint(),
     recent.length > 0 && section('Recently played', songShelf(recent)),
     section('Recently imported', songShelf(all.slice(0, 12)), 'songs'),
