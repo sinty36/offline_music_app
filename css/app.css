@@ -303,3 +303,49 @@ input[type=range]::-moz-range-progress { height: 5px; background: var(--purple);
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Frutiger Aero — visual layer, no playback changes */
+:root {
+  --bg: #d9f5fc; --surface: #f0fcff; --raised: #e1f5fc;
+  --line: #86b8cd; --text: #123b55; --muted: #365b70;
+  --purple: #008aaf; --blue: #0078bd; --accent: #00678d; --danger: #b22242;
+  --grad: linear-gradient(180deg,#b7faff 0%,#28b8df 46%,#0087b8 49%,#006da0 100%);
+  --glass: linear-gradient(180deg,rgba(255,255,255,.96),rgba(224,248,255,.88) 48%,rgba(179,226,242,.9) 50%,rgba(245,255,255,.94));
+  --landscape: radial-gradient(circle at 86% 12%,#fff9c9 0%,transparent 12%), radial-gradient(circle at 9% 18%,transparent 22px,#ffffff99 23px,transparent 26px), radial-gradient(circle at 91% 46%,transparent 34px,#ffffff88 35px,transparent 39px), radial-gradient(ellipse 95% 38% at 12% 108%,#65b92e 0%,#b8e66a 72%,transparent 73%), radial-gradient(ellipse 95% 36% at 92% 110%,#79c936 0%,#c6ed8c 75%,transparent 76%), linear-gradient(165deg,#65c9f4,#e9fcff 54%,#bde8f1 100%);
+  color-scheme: light;
+}
+body { background: var(--landscape); font-family: 'Segoe UI', 'Inter', sans-serif; }
+#view { background: transparent; }
+h1,h2,.brand { color:#124e72; text-shadow:0 1px 0 white; }
+#tabs,#bar,#sidebar,.panel,.storage,.hint,.sheet,.toast,.drop {
+  background:var(--glass); border:1px solid #fff; box-shadow:0 3px 14px #22698a26,inset 0 0 0 1px #85b9ce88;
+}
+#tabs { border-radius:18px 18px 0 0; }
+#tabs a[aria-current],#sidebar nav a[aria-current] { background:linear-gradient(#fff,#b6e9f6); border-radius:12px; box-shadow:inset 0 0 0 1px #74b7d1; }
+.btn,.sort,.segmented,.queue-toggle { background:var(--glass); border:1px solid #83b6cb; box-shadow:inset 0 1px 0 white,0 2px 5px #24648a22; }
+.btn.primary,.card-play,.transport .play-btn,.transport .play-btn:hover,.transport.big .play-btn { background:var(--grad); color:white; border:1px solid #006b9d; box-shadow:inset 0 1px 2px #fff,0 4px 9px #12618c55; text-shadow:0 1px 2px #004d70; }
+.btn.danger { background:#b22242; color:white; }
+.icon-btn { color:#205d7a; }
+.icon-btn:hover { background:#ffffffa8; }
+.transport .icon-btn:not(.play-btn),.mini { background:var(--glass); border:1px solid #85b9ce; box-shadow:0 2px 5px #22698a33; }
+.transport.big .toggle.on,.fav.on { color:#00723e; }
+.card-art .cover,.detail > .cover,.np-art .cover { border:2px solid #ffffffd9; box-shadow:0 6px 18px #245b8040; }
+.cover.placeholder { background:radial-gradient(circle at 28% 20%,#ffffffc9,transparent 32%),linear-gradient(155deg,#83e4ff,#008cbd 58%,#54ae3b); color:white; }
+.card.new .cover { background:var(--glass); border:1px dashed #528ca7; }
+.tracks li,.lines li,.np-queue li { background:#f3fcffdc; padding-inline:8px; border-bottom:1px solid #b3d5e2; }
+.tracks li:first-child,.lines li:first-child { border-radius:12px 12px 0 0; }
+.tracks li:last-child,.lines li:last-child { border-radius:0 0 12px 12px; }
+.tracks li.current,.np-queue li.now { background:#c9f0dc; }
+input[type=text],input[type=search],input[type=url] { background:#ffffffeb; box-shadow:inset 0 2px 4px #24648a19; }
+#now-playing { background:var(--landscape); }
+.np-backdrop { opacity:.12; }
+.np-main { padding-inline:3px; }
+.np-info p { color:#075e83; }
+.show-queue .np-queue { background:#e9faff; }
+@media(min-width:861px) { .show-queue .np-queue { background:none; } }
+input[type=range]::-webkit-slider-runnable-track { height:7px; background:linear-gradient(90deg,#48b72d,#008cc7) 0 / var(--fill,0%) 100% no-repeat,#a9d1e1; box-shadow:inset 0 1px 2px #27678355; }
+input[type=range]::-webkit-slider-thumb { width:18px;height:18px;margin-top:-5.5px;background:var(--glass);border:1px solid #367d9c;box-shadow:0 2px 4px #22698a55; }
+input[type=range]::-moz-range-track { background:#a9d1e1; }
+input[type=range]::-moz-range-thumb { background:var(--glass);border:1px solid #367d9c; }
+.layer:not(.popover) { background:#164b6a66; }
+.segmented button.on { background:white; }

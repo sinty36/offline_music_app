@@ -1,6 +1,6 @@
 // Keeps the app itself available without internet. Songs are in IndexedDB.
 // Change VERSION whenever any file changes, so devices pick up the update.
-const VERSION = 'offline-v1';
+const VERSION = 'offline-v2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/convert.js', 'js/db.js', 'js/icons.js', 'js/import-page.js', 'js/importer.js',
