@@ -64,3 +64,7 @@ The Home motion switch defaults to the OS reduced-motion preference.
 The animated logo floats by default and pulses while playback is active;
 this is a playback-state effect, not audio beat detection. Real album art
 is preserved. All interface graphics and animation are available offline.
+
+## Small note 
+
+Yo this a personal small project of 2 broke ass collage students, well it's actually 1 student since I'm still haven't start one T-T so if you guys can please support
